@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up - Akshi Bookstore</title>
+  <link rel="stylesheet" href="signup.css">
+</head>
+<body>
+
+  <main class="signup-container">
+    <form class="signup-box" id="signupForm">
+      <h2>Create Account</h2>
+
+      <div class="input-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" required>
+      </div>
+
+      <div class="input-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="User@gmail.com" required>
+      </div>
+
+      <div class="input-group">
+        <label for="password">Password</label>
+        <input type="password" id="password"required>
+      </div>
+
+      <div class="input-group">
+        <label for="confirmPassword">Confirm Password</label>
+        <input type="password" id="confirmPassword" required>
+      </div>
+
+      <!-- Terms & Conditions Checkbox -->
+      <div class="input-group">
+        <label>
+         
+          I agree to the <a href="terms.html">Terms and Conditions</a>
+        </label>
+      </div>
+
+      <button type="submit" class="btn">Sign Up</button>
+
+      <p class="login-link">Already have an account? <a href="login.html">Login</a></p>
+    </form>
+  </main>
+
+  <script>
+    document.getElementById("signupForm").addEventListener("submit", function(event) {
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+      const confirmPassword = document.getElementById("confirmPassword").value;
+      const termsChecked = document.getElementById("terms").checked;
+
+      // Email must contain @
+      if (!email.includes("@")) {
+        alert("Please enter a valid email address with '@'.");
+        event.preventDefault(); 
+        return;
+      }
+
+      // Password match validation
+      if (password !== confirmPassword) {
+        alert("Passwords do not match!");
+        event.preventDefault(); 
+        return;
+      }
+
+
+    });
+  </script>
+</body>
+</html>

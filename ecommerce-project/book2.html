@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Details - Akshi Bookstore</title>
+  <link rel="stylesheet" href="book2.css">
+</head>
+<body>
+<main class="product-detail-section">
+    <div class="product-detail-container">
+
+      <div class="product-image">
+        <img src="book2.webp" alt="Book Title">
+      </div>
+
+    
+      <div class="product-info">
+        <h2 id="book-title">The Hogwarts Library Box Set</h2>
+        <p class="author" id="book-author">By J.K. Rowling</p>
+        <p class="price" id="book-price">Rs.8990.00</p>
+
+        <p class="description" id="book-description">
+         This gorgeous new paperback edition of the Hogwarts Library brings together three much loved classics from the Wizarding World – Fantastic Beasts and Where to Find Them, Quidditch Through the Ages and The Tales of Beedle the Bard.
+
+        <br>Each handsome paperback features stunning colour art by Jonny Duddle and beautiful interior line illustrations by Tomislav Tomic. A treasure trove of magical facts and fairytales, the Hogwarts Library is an essential companion to the Harry Potter series, illuminating everything from the origins of the Golden Snitch to the curious habits of Nifflers and the haunting Tale of the Three Brothers. Required reading in every wizarding household, these are a delight for both wizards and Muggles alike.
+
+        <br>This set includes the updated edition of Fantastic Beasts and Where to Find Them, which features a foreword from J.K. Rowling (writing as acclaimed Magizoologist Newt Scamander) and six new beasts!
+        </p>
+
+        <div class="quantity-add">
+          <label for="quantity">Quantity:</label>
+          <input type="number" id="quantity" min="1" value="1">
+          <button class="btn" id="addToCartBtn">Add to Cart</button>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Akshi Bookstore. All rights reserved.</p>
+  </footer>
+
+  
+  <script>
+    document.getElementById("addToCartBtn").addEventListener("click", function(event) {
+  event.preventDefault(); // prevent form reload
+
+  const title = document.getElementById("book-title").innerText;
+  const author = document.getElementById("book-author").innerText;
+  const price = document.getElementById("book-price").innerText;
+  const quantity = parseInt(document.getElementById("quantity").value);
+
+  const product = { title, author, price, quantity };
+
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+  const existingProductIndex = cart.findIndex(item => item.title === title);
+  if (existingProductIndex !== -1) {
+    cart[existingProductIndex].quantity += quantity;
+  } else {
+    cart.push(product);
+  }
+
+  localStorage.setItem("cart", JSON.stringify(cart));
+  alert(`${quantity} "${title}" added to cart!`);
+});
+
+  </script>
+
+</body>
+</html>
